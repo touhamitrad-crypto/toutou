@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام اللوجستيات والشحن السريع</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- خط Cairo العربي -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- الشريط العلوي (Navbar) -->
+    <nav class="bg-slate-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <i class="fa-solid fa-truck-fast text-amber-400 text-2xl"></i>
+                <span class="text-xl font-bold tracking-wide">لوجستي<span class="text-amber-400">برو</span></span>
+            </div>
+            <div class="hidden md:flex space-x-6 space-x-reverse text-sm font-semibold">
+                <a href="#home" class="hover:text-amber-400 transition">الرئيسية</a>
+                <a href="#track" class="hover:text-amber-400 transition">تتبع الشحنة</a>
+                <a href="#services" class="hover:text-amber-400 transition">خدماتنا</a>
+                <a href="#shipments" class="hover:text-amber-400 transition">أحدث الشحنات</a>
+            </div>
+            <button class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-5 py-2 rounded-lg text-sm transition">
+                طلب شحنة جديدة
+            </button>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <header id="home" class="bg-gradient-to-l from-slate-900 to-slate-800 text-white py-20">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4">
+                    حلول لوجستية ذكية <br> <span class="text-amber-400">لنقل أسرع وأكثر أماناً</span>
+                </h1>
+                <p class="text-gray-300 text-lg mb-8">
+                    ندير سلسلة التوريد الخاصة بك بكفاءة عالية، من التخزين وحتى التوصيل للباب مع نظام تتبع لحظي لجميع الشحنات المحلية والدولية.
+                </p>
+                
+                <!-- أداة تتبع الشحنة -->
+                <div id="track" class="bg-white p-2 rounded-xl shadow-xl flex max-w-md">
+                    <input type="text" id="trackingInput" placeholder="أدخل رقم الشحنة (مثال: LOG-1024)" 
+                           class="w-full px-4 py-2 text-gray-800 outline-none rounded-r-lg">
+                    <button onclick="trackShipment()" 
+                            class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-6 py-2 rounded-lg transition whitespace-nowrap">
+                        <i class="fa-solid fa-magnifying-glass ml-1"></i> تتبع
+                    </button>
+                </div>
+                <p id="trackResult" class="mt-3 text-sm font-semibold hidden"></p>
+            </div>
+            
+            <!-- بطاقة إحصائية سريعة -->
+            <div class="md:w-5/12 grid grid-cols-2 gap-4">
+                <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-xl text-center">
+                    <i class="fa-solid fa-boxes-stacked text-amber-400 text-3xl mb-2"></i>
+                    <h3 class="text-2xl font-bold">+15,400</h3>
+                    <p class="text-gray-400 text-sm">شحنة مكتملة</p>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-xl text-center">
+                    <i class="fa-solid fa-globe text-blue-400 text-3xl mb-2"></i>
+                    <h3 class="text-2xl font-bold">45+</h3>
+                    <p class="text-gray-400 text-sm">مدينة ودولة</p>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-xl text-center">
+                    <i class="fa-solid fa-clock text-emerald-400 text-3xl mb-2"></i>
+                    <h3 class="text-2xl font-bold">99.2%</h3>
+                    <p class="text-gray-400 text-sm">دقة المواعيد</p>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-xl text-center">
+                    <i class="fa-solid fa-warehouse text-purple-400 text-3xl mb-2"></i>
+                    <h3 class="text-2xl font-bold">12</h3>
+                    <p class="text-gray-400 text-sm">مركز تخزين</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم الخدمات (Services) -->
+    <section id="services" class="py-16 container mx-auto px-6">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-slate-900">خدماتنا اللوجستية</h2>
+            <p class="text-gray-500 mt-2">نغطي جميع مراحل النقل والتخزين بأعلى معايير الجودة</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition border-t-4 border-amber-500">
+                <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-lg flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-truck"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">الشحن البري السريع</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">أسطول حديث من الشاحنات المجهزة والمبردة لنقل البضائع بين المدن والدول المجاورة بأمان تام.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition border-t-4 border-blue-500">
+                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-plane-departure"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">الشحن الجوي والبحري</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">حلول متكاملة للشحن الدولي مع خدمات التخليص الجمركي وإدارة المستندات بالكامل.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition border-t-4 border-emerald-500">
+                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-dolly"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">التخزين وإدارة المخزون</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">مستودعات مؤمنة على مدار الساعة مع نظام رقمي لإدارة الطلبات والتغليف والتوزيع.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- جدول أحدث الشحنات (Dashboard Table) -->
+    <section id="shipments" class="py-12 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="bg-white rounded-xl shadow-sm p-6 overflow-x-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">حالة الشحنات الحالية</h2>
+                    <span class="text-xs bg-slate-100 text-slate-600 px-3 py-1 rounded-full font-semibold">تحديث مباشر</span>
+                </div>
+                <table class="w-full text-right border-collapse min-w-[600px]">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-600 text-sm border-b">
+                            <th class="py-3 px-4">رقم الشحنة</th>
+                            <th class="py-3 px-4">العميل / الشركة</th>
+                            <th class="py-3 px-4">الوجهة</th>
+                            <th class="py-3 px-4">نوع الشحن</th>
+                            <th class="py-3 px-4">تاريخ التسليم المتوقع</th>
+                            <th class="py-3 px-4">الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100 text-sm">
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3 px-4 font-bold text-slate-800">LOG-1024</td>
+                            <td class="py-3 px-4">شركة النور للتجارة</td>
+                            <td class="py-3 px-4">تونس - صفاقس</td>
+                            <td class="py-3 px-4">بري سريع</td>
+                            <td class="py-3 px-4">28 ديسمبر 2026</td>
+                            <td class="py-3 px-4"><span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold">في الطريق</span></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3 px-4 font-bold text-slate-800">LOG-1025</td>
+                            <td class="py-3 px-4">مؤسسة الأفق</td>
+                            <td class="py-3 px-4">الجزائر العاصمة</td>
+                            <td class="py-3 px-4">جوي</td>
+                            <td class="py-3 px-4">27 ديسمبر 2026</td>
+                            <td class="py-3 px-4"><span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold">تم التسليم</span></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3 px-4 font-bold text-slate-800">LOG-1026</td>
+                            <td class="py-3 px-4">متجر التقنية الحديثة</td>
+                            <td class="py-3 px-4">سوسة - المنستير</td>
+                            <td class="py-3 px-4">بري</td>
+                            <td class="py-3 px-4">29 ديسمبر 2026</td>
+                            <td class="py-3 px-4"><span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-xs font-bold">قيد التجهيز</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-slate-900 text-gray-400 py-8 text-center text-sm">
+        <div class="container mx-auto px-6">
+            <p>&copy; 2026 لوجستي برو. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- جافاسكريبت لتجربة تتبع الشحنة -->
+    <script>
+        const shipmentsData = {
+            "LOG-1024": "الحالة: في الطريق إلى صفاقس (آخر تحديث: مركز التوزيع الرئيسي).",
+            "LOG-1025": "الحالة: تم التسليم بنجاح للعميل في الجزائر العاصمة.",
+            "LOG-1026": "الحالة: قيد التجهيز والتغليف في المستودع."
+        };
+
+        function trackShipment() {
+            const input = document.getElementById("trackingInput").value.trim().toUpperCase();
+            const result = document.getElementById("trackResult");
+            result.classList.remove("hidden", "text-emerald-400", "text-red-400");
+
+            if (shipmentsData[input]) {
+                result.textContent = shipmentsData[input];
+                result.classList.add("text-emerald-400");
+            } else {
+                result.textContent = "لم يتم العثور على الشحنة. جرب إدخال: LOG-1024 أو LOG-1025";
+                result.classList.add("text-red-400");
+            }
+        }
+    </script>
+</body>
+</html>
